@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <h1>SmartConnect</h1>
+            <p>Bridging Education Communities</p>
+            <div class="form-group">
+                <label for="userType">Role</label>
+                <select id="userType">
+                    <option value="Faculty">Faculty</option>
+                    <option value="Parent">Parent</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="userId">User ID</label>
+                <input type="text" id="userId" placeholder="F015 or P202" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required />
+            </div>
+            <button class="btn btn-primary" onclick="login()">Sign In</button>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-links" id="navLinks">
+                    <a href="#" class="nav-link active" data-section="attendance">Attendance</a>
+                    <a href="#" class="nav-link" data-section="grades">Grades</a>
+                    <a href="#" class="nav-link" data-section="examSchedule">Exam Schedule</a>
+                    <a href="#" class="nav-link" data-section="events">Events</a>
+                    <a href="#" class="nav-link hidden" data-section="feedback" id="feedbackLink">Feedback</a>
+                    <a href="#" class="nav-link" data-section="about">About</a>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section class="section" id="attendance">
+                <h2>Attendance</h2>
+                <form id="attendanceForm">
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="attStudentId" required pattern="^S\d+$" title="Must start with S followed by numbers" />
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="attDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="attStatus" required>
+                            <option value="">-- Select Status --</option>
+                            <option>Present</option>
+                            <option>Absent</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Attendance</button>
+                </form>
+                <div id="attendanceView"></div>
+            </section>
+
+            <section class="section" id="grades">
+                <h2>Grades</h2>
+                <form id="gradesForm">
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="gradeStudentId" required pattern="^S\d+$" title="Must start with S followed by numbers" />
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="gradeSubject" required>
+                            <option value="">-- Select Subject --</option>
+                            <option>OS</option>
+                            <option>DBMS</option>
+                            <option>AIML</option>
+                            <option>Algorithm</option>
+                            <option>ESS</option>
+                            <option>TOC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Grade</label>
+                        <input type="text" id="gradeValue" required />
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Grade</button>
+                </form>
+                <div id="gradesView"></div>
+            </section>
+
+            <section class="section" id="examSchedule">
+                <h2>Exam Schedule</h2>
+                <form id="examForm">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="examSubject" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="examDate" required />
+                    </div>
+                    <button class="btn btn-primary" type="submit">Add Schedule</button>
+                </form>
+                <div id="examView"></div>
+            </section>
+
+            <section class="section" id="events">
+                <h2>Events</h2>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label>Event Title</label>
+                        <input type="text" id="eventTitle" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="eventDate" required />
+                    </div>
+                    <button class="btn btn-primary" type="submit">Add Event</button>
+                </form>
+                <div id="eventView"></div>
+            </section>
+
+            <section class="section" id="feedback">
+                <h2>Feedback</h2>
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label>Your Feedback</label>
+                        <textarea id="feedbackText" rows="4" required></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Feedback</button>
+                </form>
+                <div id="feedbackView"></div>
+            </section>
+
+            <section class="section" id="about">
+                <h2>About</h2>
+                <p><strong>SmartConnect</strong> is developed by a collaborative team:</p>
+                <ul>
+                    <li>Dhinesh Kumar</li>
+                    <li>Beni</li>
+                    <li>Anbu</li>
+                    <li>Rifanshiya</li>
+                    <li>Yazhini</li>
+                    <li>Akalya</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
